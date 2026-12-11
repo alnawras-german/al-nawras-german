@@ -32,8 +32,8 @@ function StatCard({ label, value, tone = 'default', loading }) {
         {loading
           ? '…'
           : typeof value === 'number'
-            ? value.toLocaleString('ar-EG')
-            : (value ?? '—')}
+            ? value.toLocaleString('en-US')
+            : (value ?? '0')}
       </p>
     </div>
   )
@@ -127,7 +127,7 @@ export default function AdminHomePage() {
               label="الخدمات (الظاهرة للزوار)"
               value={
                 content
-                  ? `${content.services_active.toLocaleString('ar-EG')} / ${content.services.toLocaleString('ar-EG')}`
+                  ? `${content.services_active.toLocaleString('en-US')} / ${content.services.toLocaleString('en-US')}`
                   : null
               }
               loading={content === null}
@@ -138,7 +138,7 @@ export default function AdminHomePage() {
               label="المقالات (المنشورة)"
               value={
                 content
-                  ? `${content.articles_published.toLocaleString('ar-EG')} / ${content.articles.toLocaleString('ar-EG')}`
+                  ? `${content.articles_published.toLocaleString('en-US')} / ${content.articles.toLocaleString('en-US')}`
                   : null
               }
               loading={content === null}
