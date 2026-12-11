@@ -1,0 +1,21 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.local
+.env.*.local
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+npm-debug.log*
+
+# أسرار ومفاتيح لا تدخل المستودع أبدًا
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.vault/
+supabase/.temp/
+supabase/.branches/

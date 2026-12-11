@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>تقرير المرحلة الثانية — شركة النورس الألمانية</title>
+<style>
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; src: url("file:///downloads/nawras-src/al-nawras-german/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Tajawal"; font-weight: 700; src: url("file:///downloads/nawras-src/al-nawras-german/node_modules/@fontsource/tajawal/files/tajawal-arabic-700-normal.woff2") format("woff2"); }
+</style>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", sans-serif;
+    color: #16283f; background: #fff; margin: 0; line-height: 1.75; font-size: 10.5pt;
+  }
+  .cover { background: #0d1b2c; color: #fbfaf7; padding: 22px 24px; border-radius: 14px; margin-bottom: 18px; }
+  .cover .eyebrow { color: #e9cb74; font-size: 9pt; letter-spacing: .08em; }
+  .cover h1 { font-size: 20pt; margin: 6px 0 4px; color: #fff; }
+  .cover p { margin: 2px 0; color: #c5d3e6; font-size: 9.5pt; }
+  h2 { font-size: 13pt; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #e9cb74; color: #0d1b2c; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; color: #253c59; }
+  p, li { font-size: 10pt; }
+  ul { margin: 4px 0 8px; padding-inline-start: 18px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.3pt; }
+  th, td { border: 1px solid #dbe2ec; padding: 5px 7px; text-align: start; vertical-align: top; }
+  th { background: #f3f6fb; font-weight: 600; }
+  code { background: #f5f2ea; padding: 1px 4px; border-radius: 4px; font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; direction: ltr; display: inline-block; }
+  pre { background: #f5f2ea; border: 1px solid #eae4d7; border-radius: 8px; padding: 8px 10px; font-size: 8.6pt; direction: ltr; text-align: left; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .ok { color: #0f766e; font-weight: 600; }
+  .warn { color: #a16207; font-weight: 600; }
+  .note { background: #fbfaf7; border-inline-start: 4px solid #c9a227; padding: 8px 12px; border-radius: 8px; margin: 8px 0; }
+  .small { font-size: 9pt; color: #314d70; }
+  .avoid { page-break-inside: avoid; }
+  .cover code { background: rgba(255,255,255,.14); color: #f3e0a4; }
+  footer { margin-top: 16px; border-top: 1px solid #eae4d7; padding-top: 6px; font-size: 8.5pt; color: #6283a9; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">تقرير تسليم — المرحلة الثانية</div>
+  <h1>شركة النورس الألمانية لإبادة الحشرات والقوارض</h1>
+  <p>قاعدة البيانات، طلبات الخدمة، ودخول لوحة الإدارة</p>
+  <p>المشروع: <code>al-nawras-german</code> — التاريخ: ١١ ديسمبر ٢٠٢٦</p>
+</div>
+
+<h2>١. ملخص المرحلة</h2>
+<p>
+  بُنيت المرحلة الثانية على ملفات المرحلة الأولى نفسها دون إعادة بناء المشروع أو تغيير هويته.
+  أصبح للموقع نموذج طلب خدمة حقيقي يحفظ في Supabase، وتسجيل دخول للإدارة، ولوحة تحكم تعرض
+  أرقامًا وبيانات حقيقية من قاعدة البيانات، مع سياسات صلاحيات مفروضة داخل قاعدة البيانات نفسها.
+</p>
+<div class="note">
+  <strong>حالة الاختبار:</strong> لم يُنشأ مشروع Supabase بعد، لذلك
+  <span class="warn">لم تُنفَّذ اختبارات الإرسال الفعلي ولا اختبارات RLS على السحابة</span>.
+  ما تم التحقق منه فعليًا: <span class="ok">نجاح البناء وفحص الكود</span>، و
+  <span class="ok">٤٨ فحصًا لسياسات RLS على PostgreSQL 16.2 محلي</span>، و
+  <span class="ok">٣١ فحصًا لتشغيل الواجهة في متصفح حقيقي على خادم وهمي محلي</span>.
+</div>
+
+<h2>٢. الملفات المنشأة والمعدّلة</h2>
+<h3>ملفات جديدة</h3>
+<table>
+  <tr><th style="width:42%">الملف</th><th>الغرض</th></tr>
+  <tr><td><code>supabase/migrations/20261210120000_phase2_schema.sql</code></td><td>الجداول والقيود والفهارس ومشغلات <code>updated_at</code></td></tr>
+  <tr><td><code>supabase/migrations/20261210120100_phase2_rls.sql</code></td><td>تفعيل RLS، السياسات، دوال الصلاحيات، حماية الدور</td></tr>
+  <tr><td><code>supabase/migrations/20261210120200_phase2_seed_services.sql</code></td><td>الخدمتان الأساسيتان فقط، بلا أي محتوى مُختلق</td></tr>
+  <tr><td><code>supabase/tests/run_rls_tests.sh</code></td><td>اختبار السياسات على PostgreSQL محلي (٤٨ فحصًا)</td></tr>
+  <tr><td><code>src/lib/validation.js</code></td><td>المحافظات، تطبيع الهاتف، رسائل تحقق عربية</td></tr>
+  <tr><td><code>src/lib/constants.js</code></td><td>حالات الطلب وتسمياتها وترقيم الصفحات</td></tr>
+  <tr><td><code>src/services/authService.js</code></td><td>تسجيل الدخول والخروج وقراءة الحساب، برسائل عربية</td></tr>
+  <tr><td><code>src/services/servicesService.js</code></td><td>قراءة الخدمات المفعّلة، وإدارتها للمدير (إضافة/تعديل/تعطيل/حذف)</td></tr>
+  <tr><td><code>src/services/requestsService.js</code></td><td>إرسال الطلب، القراءة، الأرقام، التحديث، الحذف</td></tr>
+  <tr><td><code>src/providers/AuthProvider.jsx</code> + <code>authContext.js</code></td><td>إدارة الجلسة والدور</td></tr>
+  <tr><td><code>src/hooks/useAuth.js</code></td><td>قراءة حالة المصادقة</td></tr>
+  <tr><td><code>src/components/auth/RequireAdmin.jsx</code></td><td>حماية مسارات الإدارة</td></tr>
+  <tr><td><code>src/pages/admin/AdminServicesPage.jsx</code></td><td>إدارة الخدمات من لوحة التحكم</td></tr>
+  <tr><td><code>src/pages/RequestServicePage.jsx</code></td><td>نموذج طلب الخدمة</td></tr>
+  <tr><td><code>src/pages/admin/AdminLoginPage.jsx</code></td><td>تسجيل دخول الإدارة</td></tr>
+  <tr><td><code>src/pages/admin/AdminRequestsPage.jsx</code></td><td>إدارة الطلبات</td></tr>
+  <tr><td><code>src/utils/format.js</code></td><td>تنسيق التاريخ ورقم الطلب المختصر</td></tr>
+  <tr><td><code>docs/SUPABASE-SETUP.ar.md</code></td><td>دليل الإعداد بالعربية</td></tr>
+  <tr><td><code>docs/SECURITY-RLS.md</code></td><td>مصفوفة الصلاحيات ونتائج الاختبار</td></tr>
+</table>
+<h3>ملفات معدّلة</h3>
+<table>
+  <tr><th style="width:42%">الملف</th><th>التغيير</th></tr>
+  <tr><td><code>src/App.jsx</code></td><td>تغليف التطبيق بـ<code>AuthProvider</code></td></tr>
+  <tr><td><code>src/routes/AppRoutes.jsx</code></td><td>مسارات النموذج وتسجيل الدخول والإدارة المحمية</td></tr>
+  <tr><td><code>src/routes/paths.js</code></td><td>المسارات الجديدة وعنصر «اطلب خدمة» في التنقل</td></tr>
+  <tr><td><code>src/layouts/AdminLayout.jsx</code></td><td>تنقل داخلي، بريد الحساب، الدور، وزر الخروج</td></tr>
+  <tr><td><code>src/pages/admin/AdminHomePage.jsx</code></td><td>لوحة نظرة عامة بأرقام حقيقية</td></tr>
+  <tr><td><code>src/components/layout/Header.jsx</code> / <code>Footer.jsx</code></td><td>دعم روابط المسارات في التنقل</td></tr>
+  <tr><td><code>src/components/sections/ContactInfo.jsx</code></td><td>زر «اطلب خدمة» يوصل للنموذج العامل</td></tr>
+  <tr><td><code>README.md</code></td><td>قسم المرحلة الثانية، الإعداد، المسارات، وما تبقّى</td></tr>
+</table>
+<p class="small">
+  لم تُحذف أي مكوّنات من المرحلة الأولى، ولم تتغيّر الألوان أو الخطوط أو الصفحة الرئيسية
+  سوى إضافة رابط النموذج في التنقل وشريط التواصل.
+</p>
+
+<h2>٣. مخطط قاعدة البيانات</h2>
+<table class="avoid">
+  <tr><th>الجدول</th><th>أهم الحقول</th><th>القيود</th></tr>
+  <tr>
+    <td><code>profiles</code></td>
+    <td>id → auth.users, full_name, role, created_at, updated_at</td>
+    <td>role ∈ {admin, staff}، حذف الحساب يحذف الصف</td>
+  </tr>
+  <tr>
+    <td><code>services</code></td>
+    <td>name, slug, short_description, description, icon, image_url, is_active, display_order</td>
+    <td>name وslug فريدان، صيغة slug محكومة</td>
+  </tr>
+  <tr>
+    <td><code>service_requests</code></td>
+    <td>customer_name, phone, governorate, city, service_id, problem_description, preferred_contact_method, status, admin_notes</td>
+    <td>status ∈ {new, in_progress, completed, cancelled}، وسيلة تواصل ∈ {phone, whatsapp}، أطوال الحقول، صيغة الهاتف، حذف الخدمة يجعل service_id فارغًا</td>
+  </tr>
+  <tr>
+    <td><code>contact_messages</code></td>
+    <td>name, phone, email, message, status, created_at</td>
+    <td>status ∈ {new, read, archived}، صيغة بريد اختيارية</td>
+  </tr>
+</table>
+<p class="small">
+  الفهارس: التاريخ، (الحالة + التاريخ)، الهاتف، الخدمة، وفهرسان <code>GIN (pg_trgm)</code>
+  للبحث بالاسم وجزء من الرقم. المشغلات: تحديث <code>updated_at</code> تلقائيًا، وحماية الدور،
+  وتحديد حقول الموظف.
+</p>
+
+<h2>٤. سياسات الصلاحيات (RLS)</h2>
+<table class="avoid">
+  <tr><th>الجدول</th><th>زائر</th><th>مستخدم بلا دور</th><th>موظف</th><th>مدير</th></tr>
+  <tr><td><code>profiles</code></td><td>لا شيء</td><td>صفه فقط</td><td>صفه فقط</td><td>الكل + إدارة</td></tr>
+  <tr><td><code>services</code></td><td>قراءة المفعّل فقط</td><td>قراءة المفعّل فقط</td><td>قراءة المفعّل فقط</td><td>كامل</td></tr>
+  <tr><td><code>service_requests</code></td><td>إدخال فقط</td><td>إدخال فقط</td><td>قراءة + الحالة والملاحظات</td><td>كامل</td></tr>
+  <tr><td><code>contact_messages</code></td><td>إدخال فقط</td><td>إدخال فقط</td><td>قراءة + تحديث</td><td>كامل</td></tr>
+</table>
+<ul>
+  <li>لا يملك الزائر صلاحية <code>SELECT</code> على الطلبات أو الرسائل أو الحسابات إطلاقًا.</li>
+  <li>إدخال الزائر مقيد بالشكل الذي ينتجه النموذج: الحالة <code>new</code>، بلا ملاحظات إدارية، وبخدمة مفعّلة.</li>
+  <li>دوال الصلاحيات <code>SECURITY DEFINER</code> مع <code>search_path = ''</code> لمنع إعادة توجيهها.</li>
+  <li>مشغل يمنع أي مستخدم من تغيير دوره، ومشغل يمنع الموظف من تعديل بيانات العميل.</li>
+  <li>أي حساب جديد يُنشأ بدور <code>staff</code> مهما كانت بيانات التسجيل.</li>
+  <li>مفتاح <code>service_role</code> غير مستخدم في الواجهة ولا في أي متغير <code>VITE_</code>.</li>
+</ul>
+
+<h2>٥. المسارات</h2>
+<table class="avoid">
+  <tr><th>المسار</th><th>الوصف</th><th>الحماية</th></tr>
+  <tr><td><code>/</code></td><td>الصفحة الرئيسية</td><td>عامة</td></tr>
+  <tr><td><code>/request-service</code></td><td>نموذج طلب الخدمة</td><td>عامة</td></tr>
+  <tr><td><code>/admin/login</code></td><td>دخول الإدارة</td><td>عامة، بلا تنقل إداري</td></tr>
+  <tr><td><code>/admin</code></td><td>لوحة النظرة العامة</td><td>جلسة + دور</td></tr>
+  <tr><td><code>/admin/requests</code></td><td>إدارة الطلبات</td><td>جلسة + دور</td></tr>
+  <tr><td><code>/admin/services</code></td><td>إدارة الخدمات</td><td>جلسة + دور admin (الموظف يرى القائمة فقط)</td></tr>
+</table>
+
+<h2>٦. ما تم اختباره</h2>
+<h3>الكود</h3>
+<ul>
+  <li><span class="ok">npm run lint</span> — بلا أخطاء أو تحذيرات.</li>
+  <li><span class="ok">npm run build</span> — بناء ناجح.</li>
+</ul>
+<h3>قاعدة البيانات (PostgreSQL 16.2 محلي، ٤٨ فحصًا)</h3>
+<ul>
+  <li>الزائر يرى الخدمات المفعّلة فقط، ويرسل طلبًا ورسالة تواصل.</li>
+  <li>الزائر لا يستطيع: تعيين الحالة، كتابة ملاحظات إدارية، اختيار خدمة غير مفعّلة، قراءة الطلبات أو الرسائل أو الحسابات، إدخال حساب، تعديل أو حذف خدمة.</li>
+  <li>مستخدم مسجّل بلا صف في <code>profiles</code> لا يرى شيئًا.</li>
+  <li>الموظف: يقرأ ويحدّث الحالة والملاحظات، ولا يعدّل بيانات العميل، ولا يرقّي نفسه، ولا يحذف.</li>
+  <li>المدير: كل ما سبق، مع إدارة الخدمات وترقية الأدوار والحذف.</li>
+  <li>أي حساب يسجّل بنفسه يُنشأ بدور <code>pending</code> بلا أي صلاحية: لا يقرأ طلبات ولا رسائل، ولا يكتب شيئًا — حتى لو بقي التسجيل العام مفتوحًا.</li>
+  <li>حساب أُنشئ ببيانات تسجيل تدّعي <code>admin</code> يبقى <code>pending</code> ولا يرقّي نفسه.</li>
+  <li>ملفات الهجرة آمنة لإعادة التنفيذ.</li>
+</ul>
+<h3>قاعدة البيانات السحابية (مشروع Supabase حقيقي، ١١ فحصًا + فحص HTTP)</h3>
+<ul>
+  <li>الهجرات مطبَّقة على المشروع <code>kgppknqcqvmcsjgfkpkx</code> في تشغيل واحد بلا أخطاء، والجداول الأربعة موجودة.</li>
+  <li>RLS مفعّل على الجداول الأربعة، وعدد السياسات على <code>service_requests</code> أربع.</li>
+  <li>الزائر: يقرأ الخدمتين المفعّلتين، يُرسل طلبًا بنجاح (201)، ولا يقرأ الطلبات (401)، ولا يعدّل صفًا.</li>
+  <li>محاولة إرسال بحالة <code>completed</code> من الواجهة: مرفوضة بسياسة RLS.</li>
+  <li>حساب مسجّل بلا دور: يرى صفر طلبات وصفر حسابات، ولا يُنشئ خدمة.</li>
+  <li>حساب المدير: يرى الطلبات المودعة.</li>
+  <li>إغلاق التسجيل العام مُتحقَّق من خارج اللوحة: طلب تسجيل يُرجع <code>signup_disabled</code>.</li>
+  <li>الحساب الأول أُنشئ فظهر صف <code>profiles</code> بدور <code>pending</code> ثم رُفع إلى <code>admin</code> يدويًا — أي أن الترقية التلقائية لم تعد موجودة.</li>
+</ul>
+<h3>إرسال حقيقي من الواجهة إلى السحابة</h3>
+<ul>
+  <li>شُغِّلت الواجهة المبنية بمتغيرات البيئة الحقيقية، وأُرسل الطلب من النموذج فعليًا.</li>
+  <li>ظهرت شاشة التأكيد برقم الطلب، ووُجد الصف في الجدول السحابي بكل حقوله (الاسم، الهاتف، المحافظة، المدينة، الخدمة، الوصف، وسيلة التواصل، الحالة <code>new</code>).</li>
+  <li>حُذف صف الاختبار بعد التحقق، والجدول الآن فارغ.</li>
+  <li><code>/admin</code> بدون جلسة يحوّل إلى <code>/admin/login</code>، وبلا أخطاء في الكونسول.</li>
+</ul>
+<h3>الواجهة (متصفح حقيقي على خادم وهمي محلي، ٣١ فحصًا)</h3>
+<ul>
+  <li>تحميل الخدمات من الخادم، والتحقق العربي عند الإرسال الفارغ، ونجاح الإرسال مع شاشة تأكيد ورقم طلب.</li>
+  <li><code>/admin/requests</code> بدون جلسة يعيد التوجيه إلى <code>/admin/login</code>.</li>
+  <li>رسالة عربية واضحة عند كلمة مرور خاطئة، ودخول ناجح إلى الطلبات.</li>
+  <li>حفظ الحالة والملاحظات، وظهور الأرقام الخمسة في لوحة النظرة العامة.</li>
+  <li>الموظف يرى المنع من الحذف، والمدير يرى زر الحذف.</li>
+  <li>حساب جديد بدور <code>pending</code> يُرفض من لوحة التحكم برسالة واضحة، ولا يرى أي بيانات عملاء.</li>
+  <li>صفحة <code>/admin/services</code>: تعرض الخدمات، وتفتح نموذج إضافة، وتُضيف خدمة جديدة فتظهر في الجدول.</li>
+  <li>لا تمرير أفقي على ٣٦٠ و٣٩٠ و١٤٤٠ بكسل في الصفحات الرئيسية والنموذج واللوحة والطلبات.</li>
+</ul>
+<div class="note">
+  الخادم الوهمي للاختبار فقط ولم يُسلَّم مع المشروع، ولم تُستخدم أي بيانات عملاء حقيقية في الصور.
+</div>
+
+<h2>٧. ما تبقّى</h2>
+<ul>
+  <li>النشر على استضافة عامة: الموقع يعمل محليًا فقط، ولا يوجد رابط عام لـ<code>/admin/login</code> بعد.</li>
+  <li>بيانات الشركة الرسمية: اللوجو، أرقام التواصل، مناطق التغطية، ومواعيد العمل. الفوتر يذكر صراحةً أنها تُضاف بعد الاعتماد.</li>
+  <li>صفحة رسائل التواصل في لوحة التحكم: الجدول والسياسات جاهزة، والواجهة تُضاف في مرحلة لاحقة.</li>
+</ul>
+
+<footer>
+  شركة النورس الألمانية لإبادة الحشرات والقوارض — تقرير المرحلة الثانية — ١١ ديسمبر ٢٠٢٦
+</footer>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="file:///home/sandbox/al-nawras-german/node_modules/@fontsource/tajawal/arabic-400.css" />
+<link rel="stylesheet" href="file:///home/sandbox/al-nawras-german/node_modules/@fontsource/tajawal/arabic-700.css" />
+<link rel="stylesheet" href="file:///home/sandbox/al-nawras-german/node_modules/@fontsource/ibm-plex-sans-arabic/arabic-400.css" />
+<link rel="stylesheet" href="file:///home/sandbox/al-nawras-german/node_modules/@fontsource/ibm-plex-sans-arabic/arabic-500.css" />
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 10.5pt; line-height: 1.85; color: #16283f; margin: 0; }
+  h1, h2, h3 { font-family: 'Tajawal', sans-serif; color: #0d1b2c; margin: 0; }
+  .cover { border-bottom: 3px solid #c9a227; padding-bottom: 14px; margin-bottom: 22px; }
+  .cover .kicker { color: #a8871b; font-size: 9pt; letter-spacing: .12em; }
+  .cover h1 { font-size: 22pt; line-height: 1.35; margin-top: 6px; }
+  .cover .tag { color: #43648b; font-size: 11pt; margin-top: 4px; }
+  .meta { margin-top: 10px; font-size: 9pt; color: #5b6b80; }
+  h2 { font-size: 14pt; margin: 26px 0 10px; padding-right: 10px; border-right: 4px solid #c9a227; }
+  h3 { font-size: 11pt; margin: 16px 0 6px; color: #253c59; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0; padding-right: 18px; }
+  li { margin: 3px 0; }
+  code { font-family: 'IBM Plex Sans Arabic', monospace; background: #f5f2ea; border: 1px solid #eae4d7; border-radius: 4px; padding: 0 4px; font-size: 9.5pt; }
+  pre { background: #0d1b2c; color: #eae4d7; border-radius: 8px; padding: 10px 12px; font-size: 8.6pt; line-height: 1.6; direction: ltr; text-align: left; white-space: pre; overflow: hidden; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; }
+  th { background: #0d1b2c; color: #fff; font-weight: 500; text-align: right; padding: 6px 8px; }
+  td { border-bottom: 1px solid #eae4d7; padding: 6px 8px; }
+  tr:nth-child(even) td { background: #fbfaf7; }
+  .note { background: #fbfaf7; border: 1px solid #eae4d7; border-right: 3px solid #c9a227; border-radius: 6px; padding: 10px 12px; margin: 10px 0; font-size: 9.5pt; }
+  .muted { color: #5b6b80; font-size: 9pt; }
+  .avoid { page-break-inside: avoid; }
+  .toc { margin-top: 18px; border: 1px solid #eae4d7; border-radius: 8px; padding: 12px 16px; background: #fff; }
+  .toc-title { font-family: 'Tajawal', sans-serif; font-size: 11pt; color: #0d1b2c; margin-bottom: 6px; }
+  .toc ol { margin: 0; padding-right: 16px; columns: 2; column-gap: 26px; font-size: 9.5pt; color: #253c59; }
+  .toc li { margin: 2px 0; }
+  footer { margin-top: 26px; border-top: 1px solid #eae4d7; padding-top: 8px; font-size: 8.5pt; color: #7b8798; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">المرحلة الأولى — الأساس والهوية</div>
+  <h1>تقرير تنفيذ موقع شركة النورس الألمانية<br />لإبادة الحشرات والقوارض</h1>
+  <div class="tag">بيتك آمن.. وراحتك تهمنا.</div>
+  <div class="meta">تاريخ التسليم: 10 ديسمبر 2026 &nbsp;•&nbsp; المشروع: <code>al-nawras-german</code> &nbsp;•&nbsp; الحالة: جاهز للتشغيل والتوسّع للمرحلة الثانية</div>
+</div>
+
+<h2>ملخص سريع</h2>
+<p>
+تم بناء المشروع من الصفر وتشغيله والتأكد منه. الموقع عربي بالكامل باتجاه RTL حقيقي، والصفحة الرئيسية تعمل على
+الموبايل والكمبيوتر بدون أي تمرير أفقي (تم الفحص على عرض 360 و390 و1440 بكسل). أوامر <code>npm run build</code>
+و<code>npm run lint</code> تعمل بدون أخطاء، والهيكل مفصول بين واجهة العملاء ولوحة الإدارة، والاتصال بـSupabase
+مهيّأ عبر متغيرات البيئة مع فحص اتصال حقيقي يظهر في لوحة التحكم. ومحتوى الصفحة مكتوب بشكل محايد: لا ادعاءات عن مواد مرخّصة أو تعقيم أو
+زيارات متابعة أو ضمانات، ولا زر لطلب معاينة قبل وجود وسيلة إرسال فعلية.
+</p>
+<div class="note">
+  <strong>ما لم يُبنَ في هذه المرحلة (حسب طلبك):</strong> صفحات الخدمات التفصيلية، نموذج طلبات المعاينة، تسجيل الدخول،
+  ووحدات لوحة التحكم. ولم تُستخدم أي بيانات عملاء وهمية ولا أي شعارات عشوائية.
+</div>
+
+<div class="toc">
+  <div class="toc-title">محتويات التقرير</div>
+  <ol>
+    <li>ملخص سريع</li>
+    <li>هيكل الملفات والمجلدات</li>
+    <li>التقنيات والإصدارات المستخدمة</li>
+    <li>المكونات التي تم إنشاؤها</li>
+    <li>طريقة تشغيل المشروع</li>
+    <li>إعدادات مطلوبة منك</li>
+    <li>المشكلات غير المحلولة</li>
+    <li>الخطوة التالية المقترحة</li>
+  </ol>
+</div>
+
+<div class="avoid">
+<h2>1. هيكل الملفات والمجلدات</h2>
+<pre>
+al-nawras-german/
+├── index.html              # لغة عربية + dir="rtl" + وصف SEO
+├── vite.config.js          # Vite + React + Tailwind + alias "@"
+├── jsconfig.json           # اختصار المسارات للمحرر
+├── eslint.config.js        # فحص الكود
+├── .env.example            # قيم Supabase المطلوبة
+├── README.md               # دليل التشغيل والتعديل
+├── docs/                   # تقرير المرحلة الأولى
+├── public/
+│   └── favicon.svg
+└── src/
+    ├── assets/             # اللوجو والصور (تُضاف لاحقًا)
+    ├── components/
+    │   ├── ui/             # Button, Container, Icon, Logo, SectionHeading, SectionLink, Reveal
+    │   ├── layout/         # Header, Footer
+    │   └── sections/       # Hero, Scope, About, ContactInfo
+    ├── layouts/            # PublicLayout, AdminLayout
+    ├── pages/              # HomePage, NotFoundPage, admin/AdminHomePage
+    ├── routes/             # AppRoutes, paths
+    ├── hooks/              # useScrolled, useLockBodyScroll, useReveal
+    ├── services/           # systemService
+    ├── lib/                # supabase, siteConfig
+    ├── styles/             # index.css
+    ├── utils/              # cn, scroll
+    ├── App.jsx
+    └── main.jsx</pre>
+</div>
+
+<h2>2. التقنيات والإصدارات المستخدمة</h2>
+<table>
+  <tr><th>التقنية</th><th>الإصدار</th><th>الاستخدام</th></tr>
+  <tr><td>React</td><td>19.3.1</td><td>بناء الواجهة</td></tr>
+  <tr><td>Vite</td><td>8.4.2</td><td>التطوير والبناء</td></tr>
+  <tr><td>@vitejs/plugin-react</td><td>6.3.1</td><td>دعم React داخل Vite</td></tr>
+  <tr><td>Tailwind CSS</td><td>4.3.5</td><td>التنسيق ونظام التصميم (إعداد CSS-first)</td></tr>
+  <tr><td>@tailwindcss/vite</td><td>4.3.5</td><td>دمج Tailwind مع Vite</td></tr>
+  <tr><td>React Router</td><td>7.18.7</td><td>المسارات والتنقل</td></tr>
+  <tr><td>@supabase/supabase-js</td><td>2.120.0</td><td>قاعدة البيانات والمصادقة والتخزين</td></tr>
+  <tr><td>@fontsource/tajawal</td><td>5.3.1</td><td>خط العناوين العربي (محزوم محليًا)</td></tr>
+  <tr><td>@fontsource/ibm-plex-sans-arabic</td><td>5.3.1</td><td>خط النصوص العربي (محزوم محليًا)</td></tr>
+  <tr><td>ESLint</td><td>10.16.0</td><td>فحص الكود</td></tr>
+  <tr><td>Node.js</td><td>22.23.5</td><td>بيئة التشغيل المستخدمة أثناء البناء</td></tr>
+</table>
+<p class="muted">
+  تم التحقق من الإصدارات من الحزم المثبّتة فعليًا داخل <code>node_modules</code> ومن سجل npm مباشرة:
+  كل إصدار مثبّت هو أحدث إصدار مستقر منشور على npm وقت التنفيذ (react 19.3.1، vite 8.4.2،
+  tailwindcss 4.3.5، react-router-dom 7.18.7، @supabase/supabase-js 2.120.0، @vitejs/plugin-react 6.3.1،
+  @tailwindcss/vite 4.3.5، eslint 10.16.0).
+</p>
+
+<h2>3. المكونات التي تم إنشاؤها</h2>
+
+<h3>مكونات أساسية (components/ui)</h3>
+<ul>
+  <li><code>Button</code> — زر موحّد بأربعة أنماط (أساسي ذهبي، داكن، محدّد، شفاف فاتح) ومقاسين، يتحول لرابط تلقائيًا.</li>
+  <li><code>Container</code> — حاوية المحتوى بعرض أقصى وتباعد موحّد على الموبايل والكمبيوتر.</li>
+  <li><code>Icon</code> — أيقونات SVG داخلية (بدون مكتبة خارجية) بأسلوب خطي موحّد.</li>
+  <li><code>Logo</code> — مكان اللوجو الرسمي: يعرض الشعار عند إضافته، وإلا يعرض إطارًا مكتوبًا عليه «اللوجو» بدل شعار عشوائي.</li>
+  <li><code>SectionHeading</code> — عنوان قسم موحّد (كلمة تمهيدية ذهبية + عنوان + وصف) بوضعين فاتح وداكن.</li>
+  <li><code>SectionLink</code> — رابط قسم يعمل من أي صفحة: يعيد التوجيه للرئيسية ثم يمرّر للقسم بسلاسة.</li>
+  <li><code>Reveal</code> — غلاف يضيف ظهورًا تدريجيًا هادئًا عند التمرير، ويتوقف تلقائيًا لمن يفضّل تقليل الحركة.</li>
+</ul>
+
+<h3>الهيكل العام (components/layout)</h3>
+<ul>
+  <li><code>Header</code> — شريط علوي ثابت يتغيّر شكله عند التمرير، تنقل كامل على الكمبيوتر، وقائمة جانبية على الموبايل مع قفل تمرير الخلفية وإغلاق بالضغط خارجها.</li>
+  <li><code>Footer</code> — تعريف مختصر، روابط سريعة، بيانات التواصل، وسنة تلقائية.</li>
+</ul>
+
+<h3>أقسام الصفحة الرئيسية (components/sections)</h3>
+<ul>
+  <li><code>Hero</code> — الشعار التسويقي «بيتك آمن.. وراحتك تهمنا.» مع الاسم الرسمي للشركة، ونطاق العمل (إبادة الحشرات / إبادة القوارض)، وزر «بيانات التواصل» وشكل هندسي مجرّد للحماية.</li>
+  <li><code>Scope</code> — نطاق العمل: بطاقتان فقط (إبادة الحشرات، إبادة القوارض) كما هو مذكور في اسم الشركة، مع ملاحظة أن تفاصيل كل خدمة تُضاف بعد اعتمادها.</li>
+  <li><code>About</code> — عن الشركة: الاسم الرسمي والشعار التسويقي، وقائمة واضحة بما هو قيد الاستكمال (نبذة، سنوات خبرة، تراخيص، أسعار، مناطق تغطية).</li>
+  <li><code>ContactInfo</code> — بيانات التواصل: يبني قنوات الاتصال من الإعدادات تلقائيًا عند توفرها، ويعرض قائمة بالبيانات المطلوبة بدل أي رابط معطّل.</li>
+</ul>
+
+<h3>الواجهات والمسارات</h3>
+<ul>
+  <li><code>PublicLayout</code> — واجهة العملاء: هيدر + محتوى + فوتر.</li>
+  <li><code>AdminLayout</code> — واجهة الإدارة منفصلة تمامًا: شريط علوي خاص بدون تنقل عام.</li>
+  <li><code>AppRoutes</code> + <code>paths</code> — المسارات: <code>/</code> (الرئيسية)، <code>/admin</code> (لوحة التحكم)، وأي رابط غير معروف يعرض صفحة 404.</li>
+  <li><code>HomePage</code>, <code>NotFoundPage</code>, <code>AdminHomePage</code> — صفحة رئيسية، صفحة خطأ، وصفحة إدارة أولية تعرض حالة الاتصال بقاعدة البيانات والخطوة التالية.</li>
+</ul>
+
+<h3>الطبقات المساندة</h3>
+<ul>
+  <li><code>lib/supabase.js</code> — عميل Supabase يُنشأ من متغيرات البيئة، مع مؤشر <code>isSupabaseConfigured</code> يُستخدم لإخفاء أي وظيفة تحتاج قاعدة بيانات بدل تعطيلها.</li>
+  <li><code>lib/siteConfig.js</code> — ملف واحد لكل بيانات الشركة: الاسم، الشعار التسويقي، اللوجو، الهاتف، واتساب، البريد، العنوان، السوشيال، منطقة الخدمة.</li>
+  <li><code>services/systemService.js</code> — فحص اتصال حقيقي بـSupabase عبر واجهة REST مع مهلة زمنية.</li>
+  <li><code>hooks/</code> — <code>useScrolled</code>، <code>useLockBodyScroll</code>، <code>useReveal</code>.</li>
+  <li><code>utils/</code> — <code>cn</code> لدمج الكلاسات و<code>scrollToSection</code> للتمرير السلس.</li>
+</ul>
+
+<h3>نظام التصميم (styles/index.css)</h3>
+<ul>
+  <li>ألوان مركزية: كحلي داكن بتسع درجات، ذهبي بسبع درجات، وأبيض/رملي للخلفيات — معرّفة كمتغيرات في <code>@theme</code>.</li>
+  <li>خطان عربيان: Tajawal للعناوين وIBM Plex Sans Arabic للنصوص، محزومان مع المشروع بدون اعتماد على شبكة خارجية.</li>
+  <li>ظلال وحركات موحّدة، واحترام إعداد «تقليل الحركة» في النظام.</li>
+  <li>RTL حقيقي عبر <code>dir="rtl"</code> وخصائص Tailwind المنطقية (start/end/ps/pe) بدل محاذاة النص فقط.</li>
+</ul>
+
+<h2>4. طريقة تشغيل المشروع</h2>
+<pre>
+npm install
+cp .env.example .env      # ثم املأ قيم Supabase
+npm run dev               # http://localhost:5173
+npm run build             # نسخة الإنتاج في مجلد dist
+npm run preview           # معاينة نسخة الإنتاج
+npm run lint              # فحص الكود
+</pre>
+<p class="muted">الموقع يعمل بدون أي قيم Supabase؛ تظهر في لوحة التحكم حالة «غير مهيأ» بدل أي وظيفة معطّلة.</p>
+
+<h2>5. إعدادات مطلوبة منك</h2>
+<table>
+  <tr><th>#</th><th>المطلوب</th><th>يُضاف في</th></tr>
+  <tr><td>1</td><td>مشروع Supabase: <code>Project URL</code> و<code>anon key</code></td><td>ملف <code>.env</code></td></tr>
+  <tr><td>2</td><td>ملف اللوجو الرسمي (PNG أو SVG بخلفية شفافة)</td><td><code>src/assets/</code> ثم <code>siteConfig.logo</code></td></tr>
+  <tr><td>3</td><td>أرقام الهاتف والواتساب والبريد والعنوان وساعات العمل</td><td><code>src/lib/siteConfig.js</code></td></tr>
+  <tr><td>4</td><td>منطقة الخدمة (المدن/المناطق المغطاة)</td><td><code>siteConfig.serviceArea</code></td></tr>
+  <tr><td>5</td><td>روابط صفحات السوشيال (إن وُجدت)</td><td><code>siteConfig.social</code></td></tr>
+  <tr><td>6</td><td>نص نبذة الشركة، سنوات الخبرة، التراخيص، تفاصيل الخدمات والأسعار</td><td>أقسام <code>About</code> و<code>Scope</code></td></tr>
+  <tr><td>7</td><td>حساب GitHub + Vercel للنشر (اختياري الآن)</td><td>خارج المشروع</td></tr>
+</table>
+<div class="note">
+  ملاحظة أمنية: مفتاح <code>anon</code> عام بطبيعته ويُستخدم في المتصفح. لا يوضع مفتاح <code>service_role</code>
+  في أي متغير يبدأ بـ<code>VITE_</code> لأنه يظهر في كود الواجهة.
+</div>
+
+<h2>6. المشكلات غير المحلولة</h2>
+<ul>
+  <li><strong>Supabase غير موصول بمشروع حقيقي بعد.</strong> المطلوب في هذه المرحلة كان الإعداد عبر متغيرات البيئة، وهذا منفّذ ومفحوص؛ لكن لا يوجد مشروع قاعدة بيانات فعلي حتى تُضاف القيم. لوحة التحكم تعرض «غير مهيأ» بوضوح.</li>
+  <li><strong>بيانات التواصل واللوجو فارغة.</strong> تظهر في الموقع بعبارة «تُضاف بعد الاعتماد» بدل روابط وهمية أو شعار عشوائي — قرار مقصود لحين اعتماد البيانات الرسمية.</li>
+  <li><strong>لا ادعاءات تشغيلية في المحتوى.</strong> لم تُكتب أي عبارات عن مواد مرخّصة أو تعقيم أو زيارات متابعة أو ضمان أو أسعار؛ الصفحة تعرض نطاق العمل فقط كما هو مذكور في اسم الشركة، وباقي المحتوى يُضاف بعد اعتماده من الشركة.</li>
+  <li><strong>لا وسيلة لإرسال طلب معاينة.</strong> لذلك لا يوجد زر «اطلب معاينة» في الموقع؛ الزر الحالي «بيانات التواصل» ينقل إلى قسم بيانات التواصل فقط.</li>
+  <li><strong>لا صور في الموقع.</strong> لم تُستخدم أي صور عشوائية من الإنترنت؛ الصور الحقيقية (فريق العمل، الحالات، المعدات) تحتاج مواد من الشركة.</li>
+  <li><strong>النشر على استضافة لم يُنفَّذ.</strong> يحتاج ربط حساب GitHub أو Vercel، وهو خارج نطاق المرحلة الأولى.</li>
+  <li><strong>الفحص البصري تم على Chrome فقط</strong> (عروض 360 و390 و1440). لم يُختبر على سفاري/iOS حقيقي، ولا على أجهزة قديمة.</li>
+</ul>
+
+<h2>الخطوة التالية المقترحة (المرحلة الثانية)</h2>
+<ol>
+  <li>إنشاء مشروع Supabase وربط المفاتيح، ثم جدول الخدمات وجدول طلبات المعاينة مع صلاحيات RLS.</li>
+  <li>نموذج طلب معاينة يعمل فعليًا ويكتب في قاعدة البيانات.</li>
+  <li>تسجيل دخول الإدارة عبر Supabase Auth وحماية مسار <code>/admin</code>.</li>
+  <li>كتابة محتوى الخدمات بعد اعتماده من الشركة، ورفع اللوجو والصور الرسمية.</li>
+</ol>
+
+<footer>
+  تقرير المرحلة الأولى — موقع شركة النورس الألمانية لإبادة الحشرات والقوارض · 10 ديسمبر 2026
+</footer>
+</body>
+</html>

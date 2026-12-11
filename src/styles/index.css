@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   نظام التصميم — شركة النورس الألمانية
+   كل الألوان والخطوط والمسافات معرّفة هنا كمتغيرات مركزية.
+   ========================================================================== */
+@theme {
+  /* الخطوط */
+  --font-sans: 'IBM Plex Sans Arabic', 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Tajawal', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+
+  /* الكحلي الداكن — اللون الأساسي */
+  --color-navy-50: #f3f6fb;
+  --color-navy-100: #e4eaf3;
+  --color-navy-200: #c5d3e6;
+  --color-navy-300: #97aecb;
+  --color-navy-400: #6283a9;
+  --color-navy-500: #43648b;
+  --color-navy-600: #314d70;
+  --color-navy-700: #253c59;
+  --color-navy-800: #16283f;
+  --color-navy-900: #0d1b2c;
+  --color-navy-950: #071120;
+
+  /* الذهبي — اللون المميز */
+  --color-gold-100: #faf1d4;
+  --color-gold-200: #f3e0a4;
+  --color-gold-300: #e9cb74;
+  --color-gold-400: #dcb44c;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #a8871b;
+  --color-gold-700: #826716;
+
+  /* الأبيض والرمال — الخلفيات والمساحات النظيفة */
+  --color-sand-50: #fbfaf7;
+  --color-sand-100: #f5f2ea;
+  --color-sand-200: #eae4d7;
+  --color-sand-300: #dbd2bf;
+
+  /* الظلال والحركة */
+  --shadow-card: 0 1px 2px rgb(7 17 32 / 0.05), 0 14px 34px -22px rgb(7 17 32 / 0.35);
+  --shadow-float: 0 24px 60px -32px rgb(7 17 32 / 0.5);
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* حاوية المحتوى */
+  --container-page: 74rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-sand-50);
+    color: var(--color-navy-900);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-300);
+    color: var(--color-navy-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* زخرفة شبكية ذهبية خفيفة تُستخدم في الأقسام الداكنة */
+.pattern-grid {
+  background-image:
+    linear-gradient(to left, rgb(201 162 39 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(201 162 39 / 0.12) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* ظهور تدريجي هادئ للعناصر عند التمرير */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

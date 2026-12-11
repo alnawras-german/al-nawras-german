@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>تقرير المرحلة الثالثة — شركة النورس الألمانية</title>
+<style>
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; src: url("file:///downloads/nawras-src/al-nawras-german/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Tajawal"; font-weight: 700; src: url("file:///downloads/nawras-src/al-nawras-german/node_modules/@fontsource/tajawal/files/tajawal-arabic-700-normal.woff2") format("woff2"); }
+</style>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", sans-serif;
+    color: #16283f; background: #fff; margin: 0; line-height: 1.75; font-size: 10.5pt;
+  }
+  .cover { background: #0d1b2c; color: #fbfaf7; padding: 22px 24px; border-radius: 14px; margin-bottom: 18px; }
+  .cover .eyebrow { color: #e9cb74; font-size: 9pt; letter-spacing: .08em; }
+  .cover h1 { font-size: 20pt; margin: 6px 0 4px; color: #fff; }
+  .cover p { margin: 2px 0; color: #c5d3e6; font-size: 9.5pt; }
+  h2 { font-size: 13pt; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #e9cb74; color: #0d1b2c; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; color: #253c59; }
+  p, li { font-size: 10pt; }
+  ul { margin: 4px 0 8px; padding-inline-start: 18px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.3pt; }
+  th, td { border: 1px solid #dbe2ec; padding: 5px 7px; text-align: start; vertical-align: top; }
+  th { background: #f3f6fb; font-weight: 600; }
+  code { background: #f5f2ea; padding: 1px 4px; border-radius: 4px; font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; direction: ltr; display: inline-block; }
+  pre { background: #f5f2ea; border: 1px solid #eae4d7; border-radius: 8px; padding: 8px 10px; font-size: 8.6pt; direction: ltr; text-align: left; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .ok { color: #0f766e; font-weight: 600; }
+  .warn { color: #a16207; font-weight: 600; }
+  .note { background: #fbfaf7; border-inline-start: 4px solid #c9a227; padding: 8px 12px; border-radius: 8px; margin: 8px 0; }
+  .small { font-size: 9pt; color: #314d70; }
+  .avoid { page-break-inside: avoid; }
+  .cover code { background: rgba(255,255,255,.14); color: #f3e0a4; }
+  footer { margin-top: 16px; border-top: 1px solid #eae4d7; padding-top: 6px; font-size: 8.5pt; color: #6283a9; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">تقرير تسليم — المرحلة الثالثة</div>
+  <h1>شركة النورس الألمانية لإبادة الحشرات والقوارض</h1>
+  <p>الموقع العام الكامل + نظام إدارة المحتوى</p>
+  <p>المشروع: <code>al-nawras-german</code> — التاريخ: ١١ ديسمبر ٢٠٢٦</p>
+</div>
+
+<h2>١. ملخص المرحلة</h2>
+<p>اكتملت المرحلة الثالثة: صار للموقع <strong>تسع صفحات عامة</strong> تعمل بالعربية وباتجاه RTL، وكل ما يظهر فيها يُقرأ من قاعدة البيانات لا من نصوص مكتوبة في الكود. وأُضيف داخل لوحة التحكم <strong>نظام إدارة محتوى كامل</strong> يسمح بإدارة الخدمات والمقالات ومناطق التغطية ورسائل التواصل وإعدادات الموقع، مع رفع صور إلى Supabase Storage.</p>
+<p>أربعة ملفات هجرة جديدة طُبِّقت على مشروع Supabase الحقيقي (<code>kgppknqcqvmcsjgfkpkx</code>)، والبيانات والسياسات القديمة بقيت كما هي. لا تغيير على أي بيان سابق.</p>
+<table>
+  <tr><th>البند</th><th>الحالة</th></tr>
+  <tr><td>الصفحات العامة التسع</td><td class="ok">منفّذة</td></tr>
+  <tr><td>نظام إدارة المحتوى (٦ أقسام)</td><td class="ok">منفّذ</td></tr>
+  <tr><td>قاعدة البيانات وسياسات RLS</td><td class="ok">مطبَّقة على القاعدة السحابية</td></tr>
+  <tr><td>رفع الصور والتحقق منها</td><td class="ok">منفّذ (المخزن والسياسات جاهزة)</td></tr>
+  <tr><td>SEO وخريطة الموقع</td><td class="ok">منفّذ</td></tr>
+  <tr><td>النشر على استضافة عامة</td><td class="warn">مؤجَّل بقرارك</td></tr>
+</table>
+
+<h2>٢. الموقع العام</h2>
+<table>
+  <tr><th>الصفحة</th><th>المحتوى</th></tr>
+  <tr><td><code>/</code></td><td>هيرو بالاسم والشعار التسويقي، بطاقتا تواصل (مكالمات / واتساب)، نبذة عن الشركة مع أربع ميزات، الخدمات من القاعدة، «لماذا النورس»، مناطق التغطية، خطوات العمل، آخر المقالات، قسم التواصل، الفوتر</td></tr>
+  <tr><td><code>/about</code></td><td>نبذة الشركة، ما نقدمه، كيف نعمل، وبيانات التواصل</td></tr>
+  <tr><td><code>/services</code></td><td>كل الخدمات المفعّلة، من القاعدة</td></tr>
+  <tr><td><code>/services/:slug</code></td><td>تفاصيل الخدمة: صورة، وصف مفصّل، خدمات أخرى مقترحة، أزرار طلب وتواصل</td></tr>
+  <tr><td><code>/coverage</code></td><td>المحافظات والمدن المفعّلة، وحالة فارغة صريحة عند عدم إدخال أي منطقة</td></tr>
+  <tr><td><code>/articles</code></td><td>المقالات المنشورة فقط، مع تصفية بالتصنيف</td></tr>
+  <tr><td><code>/articles/:slug</code></td><td>المقال كاملًا مع تاريخ النشر والتصنيف وصورة رئيسية ومقالات ذات صلة</td></tr>
+  <tr><td><code>/contact</code></td><td>بيانات التواصل بقنواتها الصحيحة، ونموذج رسالة يُحفظ في <code>contact_messages</code></td></tr>
+  <tr><td><code>/privacy-policy</code></td><td>سياسة خصوصية مكتوبة لنموذج البيانات الفعلي في الموقع</td></tr>
+</table>
+<p class="small">الهيدر والفوتر يقرآن الاسم والأرقام من الإعدادات، وكل رابط داخلي يشير إلى صفحة حقيقية (لا روابط تشير إلى أقسام غير موجودة).</p>
+
+<h2>٣. لوحة التحكم — نظام إدارة المحتوى</h2>
+<table>
+  <tr><th>القسم</th><th>ما يفعله</th></tr>
+  <tr><td>الخدمات <code>/admin/services</code></td><td>إضافة وتعديل وحذف، صورة، رابط (slug)، ترتيب، تفعيل/تعطيل، وصف قصير ومفصّل، وعنوان ووصف SEO</td></tr>
+  <tr><td>المقالات <code>/admin/articles</code></td><td>قائمة المقالات بحالاتها، وإدارة التصنيفات (إضافة، تعديل، تفعيل)</td></tr>
+  <tr><td>محرر المقال <code>/admin/articles/new</code></td><td>عنوان، رابط تلقائي من العنوان، تصنيف، ملخص، محتوى، صورة رئيسية، SEO، وحفظ كمسودة أو نشر</td></tr>
+  <tr><td>مناطق التغطية <code>/admin/coverage</code></td><td>إضافة محافظة/مدينة، ترتيب، تفعيل، حذف</td></tr>
+  <tr><td>رسائل التواصل <code>/admin/messages</code></td><td>عرض الرسائل، بحث، تعليم كمقروءة، أرشفة، حذف بتأكيد</td></tr>
+  <tr><td>الإعدادات <code>/admin/settings</code></td><td>اسم الشركة، الشعار التسويقي، النبذة، رقم المكالمات، رقم واتساب، البريد، ساعات العمل، روابط التواصل، نصوص الصفحات، وبيانات SEO الافتراضية</td></tr>
+</table>
+<p class="small">كل أقسام الإدارة محمية بالجلسة والدور في الواجهة، والحماية الفعلية في سياسات RLS على القاعدة. صفحات الإدارة تُحمَّل عند الحاجة فقط (تقسيم الحزمة) فلا تثقل الصفحة العامة.</p>
+
+<h2>٤. مخطط قاعدة البيانات</h2>
+<h3>جداول جديدة</h3>
+<table>
+  <tr><th>الجدول</th><th>الحقول الأساسية</th></tr>
+  <tr><td><code>article_categories</code></td><td>الاسم، الرابط، الوصف، الترتيب، التفعيل</td></tr>
+  <tr><td><code>articles</code></td><td>العنوان، الرابط، التصنيف، الملخص، المحتوى، الصورة الرئيسية، الحالة (مسودة/منشور)، تاريخ النشر، SEO، تاريخ الإنشاء والتحديث</td></tr>
+  <tr><td><code>coverage_areas</code></td><td>المحافظة، المدينة، ملاحظة، الترتيب، التفعيل</td></tr>
+  <tr><td><code>site_settings</code></td><td>صف واحد: الاسم، الشعار، النبذة، رقم المكالمات، رقم واتساب، البريد، العنوان، ساعات العمل، روابط التواصل، نصوص الأقسام، SEO الافتراضي، بريد الإشعارات والملاحظات الداخلية (غير ظاهرين للزائر)</td></tr>
+</table>
+<h3>أعمدة أُضيفت</h3>
+<ul>
+  <li><code>services</code>: <code>image_path</code>، <code>seo_title</code>، <code>seo_description</code>، <code>full_description</code>.</li>
+  <li><code>contact_messages</code>: <code>subject</code>، <code>updated_at</code>، <code>handled_by</code>.</li>
+</ul>
+<p>تاريخ النشر يُضبط تلقائيًا بـtrigger عند تغيير الحالة إلى <code>published</code>، ويُفرَّغ عند الإرجاع إلى مسودة، فلا يمكن نشر مقال بتاريخ مستقبلي بالخطأ. وأُضيفت فهارس بحث نصي (<code>pg_trgm</code>) على الخدمات والمقالات والرسائل.</p>
+
+<h2>٥. الصلاحيات والتخزين</h2>
+<table>
+  <tr><th>العنصر</th><th>الزائر</th><th>مسجّل بلا دور</th><th>مدير</th></tr>
+  <tr><td>المقالات</td><td>المنشورة فقط</td><td>المنشورة فقط</td><td>الكل + كتابة</td></tr>
+  <tr><td>التصنيفات</td><td>المفعّلة فقط</td><td>المفعّلة فقط</td><td>الكل + كتابة</td></tr>
+  <tr><td>مناطق التغطية</td><td>المفعّلة فقط</td><td>المفعّلة فقط</td><td>الكل + كتابة</td></tr>
+  <tr><td>الإعدادات</td><td>عرض محدود بلا بريد داخلي</td><td>مثل الزائر</td><td>قراءة وكتابة</td></tr>
+  <tr><td>رسائل التواصل</td><td>إرسال فقط</td><td>لا شيء</td><td>قراءة وتحديث وحذف</td></tr>
+  <tr><td>مخزن الصور <code>site-media</code></td><td>قراءة الصور</td><td>قراءة الصور</td><td>رفع وتعديل وحذف</td></tr>
+</table>
+<p>قراءة الإعدادات العامة تمر عبر عرض <code>site_settings_public</code> يعرض حقولًا محددة فقط، ويُخفي بريد الإشعارات والملاحظات الداخلية. المخزن عام للقراءة لأن الصور تُعرض في وسوم <code>&lt;img&gt;</code>، لكن الكتابة عليه للمدير فقط.</p>
+
+<h2>٦. الصور والتحقق منها</h2>
+<ul>
+  <li>الأنواع المسموحة: PNG وJPEG وWebP وICO، والحد الأقصى 5 ميجابايت، في الواجهة وفي سياسات المخزن معًا.</li>
+  <li>معاينة الصورة قبل الحفظ، وإمكانية استبدالها أو حذفها، والمسار يُخزَّن في الجدول ويُبنى رابطها العام عند العرض.</li>
+  <li>مسارات منظمة: <code>services/</code> و<code>articles/</code> و<code>settings/</code>.</li>
+  <li>البديل عند غياب الصورة إطار واضح مكتوب عليه «صورة الخدمة تُضاف من لوحة التحكم»، لا صورة عشوائية.</li>
+</ul>
+
+<h2>٧. SEO</h2>
+<ul>
+  <li>لكل صفحة عنوان ووصف و<code>og:title</code> و<code>og:description</code> و<code>og:type</code> و<code>twitter:card</code> و<code>canonical</code> و<code>og:url</code>.</li>
+  <li>المقال يضيف <code>article:published_time</code> وصورته الرئيسية في <code>og:image</code>.</li>
+  <li>عناوين المقالات والخدمات تُقرأ من حقول SEO المخصصة إن وُجدت، وإلا من العنوان والملخص.</li>
+  <li><code>sitemap.xml</code> و<code>robots.txt</code> يُولَّدان بعد البناء من البيانات الحقيقية: ٧ صفحات ثابتة + الخدمات المنشورة + المقالات المنشورة (٩ روابط الآن)، و<code>/admin</code> مستثنى من الفهرسة.</li>
+  <li>كل صورة لها نص بديل (<code>alt</code>) من اسم الخدمة أو عنوان المقال.</li>
+</ul>
+
+<h2>٨. لا بيانات وهمية</h2>
+<p>لم تُكتب أي معلومة غير مسجّلة عن الشركة. تحديدًا:</p>
+<ul>
+  <li>لا سنوات خبرة، ولا أعداد عملاء، ولا تقييمات أو آراء، ولا شهادات أو تراخيص، ولا شركاء.</li>
+  <li>لا عنوان بريدي: الحقل فارغ، والموقع يقول صراحة «لا يوجد عنوان بريدي منشور حاليًا».</li>
+  <li>ساعات العمل فارغة، وتظهر كسطر «غير منشورة» لا كأوقات مُختلقة.</li>
+  <li>مناطق التغطية فارغة، وصفحتها تعرض حالة فارغة صريحة بدل قائمة محافظات مخمَّنة.</li>
+  <li>المقالات فارغة، وصفحتها تعرض «لا توجد مقالات منشورة بعد».</li>
+  <li>النصوص التعريفية المكتوبة (النبذة، طريقة العمل، سياسة الخصوصية) وصفية ولا تدّعي واقعة قابلة للتكذيب.</li>
+</ul>
+
+<h2>٩. ما تم اختباره فعليًا</h2>
+<table>
+  <tr><th>الاختبار</th><th>النتيجة</th></tr>
+  <tr><td><code>npm run lint</code></td><td class="ok">نظيف بلا أخطاء</td></tr>
+  <tr><td><code>npm run build</code></td><td class="ok">نجح، والحزمة مقسّمة</td></tr>
+  <tr><td>اختبارات الصلاحيات محليًا (<code>run_rls_tests.sh</code>)</td><td class="ok">٧١ تأكيدًا ناجحًا، ٠ فشل</td></tr>
+  <tr><td>تطبيق الهجرات الأربع على Supabase السحابي</td><td class="ok">نجح، مع بقاء بيانات المرحلة الثانية</td></tr>
+  <tr><td>فتح كل صفحة عامة على 1440 و390 و360 بكسل</td><td class="ok">٢١ لقطة، ٠ خطأ في الطرفية، ٠ تجاوز أفقي، ٠ صورة مكسورة</td></tr>
+  <tr><td>توليد <code>sitemap.xml</code> من البيانات الحقيقية</td><td class="ok">٩ روابط</td></tr>
+  <tr><td>قراءة الزائر للإعدادات العامة والأرقام</td><td class="ok">الاسم والأرقام صحيحة، والبريد الداخلي غير ظاهر</td></tr>
+</table>
+<p class="note"><strong>ما لم يُختبر:</strong> النشر على استضافة عامة، ورفع صورة فعليًا من لوحة التحكم إلى المخزن السحابي (السياسات مختبرة محليًا، ومسار الرفع الشبكي لم يُنفَّذ بعد لأن الدخول إلى لوحة التحكم يحتاج جلسة مدير). لن نعتبرهما منفَّذين حتى يُجرَّبا.</p>
+
+<h2>١٠. أرقام التواصل — القاعدة المطبَّقة</h2>
+<table>
+  <tr><th>الرقم</th><th>القناة</th><th>كيف يظهر</th></tr>
+  <tr><td><code>01277113241</code></td><td>مكالمات فقط</td><td>زر <code>tel:</code> مكتوب عليه «اتصال» أو «مكالمات هاتفية فقط»</td></tr>
+  <tr><td><code>01106148484</code></td><td>واتساب فقط</td><td>رابط <code>wa.me</code> مكتوب عليه «واتساب» أو «واتساب فقط»</td></tr>
+</table>
+<p>الحقلان منفصلان في الإعدادات، ولا يوجد أي زر يخلط بين القناتين. تحقّق آلي على كل صفحة: كل روابط <code>tel:</code> تحمل الرقم الأول، وكل روابط واتساب تحمل الثاني.</p>
+
+<h2>١١. الملفات المنشأة والمعدّلة</h2>
+<h3>هجرات وقاعدة البيانات</h3>
+<ul>
+  <li><code>supabase/migrations/20261211010000_phase3_schema.sql</code></li>
+  <li><code>supabase/migrations/20261211010100_phase3_rls.sql</code></li>
+  <li><code>supabase/migrations/20261211010200_phase3_storage.sql</code></li>
+  <li><code>supabase/migrations/20261211010300_phase3_seed.sql</code></li>
+  <li><code>supabase/setup-all.sql</code> (أُعيد توليده ليجمع ٧ هجرات)</li>
+  <li><code>supabase/tests/bootstrap_supabase_auth.sql</code> و<code>run_rls_tests.sh</code> (اختبارات المرحلة الثالثة)</li>
+</ul>
+<h3>الصفحات والأقسام</h3>
+<ul>
+  <li>صفحات عامة: <code>AboutPage</code>، <code>ServicesPage</code>، <code>ServiceDetailsPage</code>، <code>CoveragePage</code>، <code>ArticlesPage</code>، <code>ArticleDetailsPage</code>، <code>ContactPage</code>، <code>PrivacyPolicyPage</code>، و<code>HomePage</code> أُعيد بناؤها.</li>
+  <li>أقسام: <code>Hero</code>، <code>Scope</code>، <code>About</code>، <code>WhyUs</code>، <code>Process</code>، <code>Coverage</code>، <code>ArticlesPreview</code>، <code>ContactInfo</code>.</li>
+  <li>مكونات: <code>PageHeader</code>، <code>EmptyState</code>، <code>LoadingBlock</code>، <code>Prose</code>، <code>ServiceCard</code>، <code>ArticleCard</code>، <code>FormField</code>، <code>ImageUpload</code>.</li>
+</ul>
+<h3>الإدارة والخدمات</h3>
+<ul>
+  <li>صفحات: <code>AdminArticlesPage</code>، <code>AdminArticleEditorPage</code>، <code>AdminCoveragePage</code>، <code>AdminMessagesPage</code>، <code>AdminSettingsPage</code>، وتوسيع <code>AdminServicesPage</code> و<code>AdminLayout</code>.</li>
+  <li>خدمات البيانات: <code>settingsService</code>، <code>storageService</code>، <code>articlesService</code>، <code>coverageService</code>، <code>messagesService</code>، وتوسيع <code>servicesService</code>.</li>
+  <li>أساسات: <code>SettingsProvider</code> و<code>useSettings</code>، <code>lib/seo.js</code>، <code>utils/contact.js</code>، <code>utils/slug.js</code>، <code>utils/prose.js</code>، <code>routes/paths.js</code>، <code>AppRoutes</code>، <code>Header</code>، <code>Footer</code>، <code>validation.js</code>.</li>
+  <li>بناء: <code>scripts/generate-sitemap.mjs</code> وربطه بـ<code>postbuild</code>، وتحديث <code>.env.example</code>.</li>
+  <li>توثيق: <code>README.md</code>، <code>docs/SUPABASE-SETUP.ar.md</code>، <code>docs/SECURITY-RLS.md</code>، وهذا التقرير.</li>
+</ul>
+
+<h2>١٢. ما يحتاج قرارك قبل النشر</h2>
+<ol>
+  <li><strong>البريد الرسمي:</strong> <code>alnawrasgerman@gmail.com</code> هو البريد المعروض الآن في صفحة التواصل والفوتر. أكّده أو أعطني البريد الصحيح.</li>
+  <li><strong>مناطق التغطية:</strong> فارغة حتى تُدخلها. أعطني المحافظات والمدن أو أدخلها من لوحة التحكم.</li>
+  <li><strong>المقالات:</strong> لا مقال منشور. أكتب أول مقالين؟</li>
+  <li><strong>الصور واللوجو:</strong> لا صور خدمات ولا لوجو رسمي بعد.</li>
+  <li><strong>النشر:</strong> مؤجَّل بقرارك. عند الجاهزية: النطاق + <code>VITE_SITE_URL</code> ثم النشر.</li>
+</ol>
+
+<footer>تقرير المرحلة الثالثة — شركة النورس الألمانية لإبادة الحشرات والقوارض — ١١ ديسمبر ٢٠٢٦</footer>
+</body>
+</html>
