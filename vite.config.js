@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
+  // على GitHub Pages يُبنى الموقع تحت /al-nawras-german/، ومحليًا يبقى الجذر.
+  base: globalThis.process?.env?.VITE_BASE_PATH || '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
