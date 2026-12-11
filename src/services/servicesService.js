@@ -146,7 +146,7 @@ export async function fetchServiceBySlug(slug) {
 
   const { data, error } = await supabase
     .from('services')
-    .select('id, name, slug, short_description, description, full_description, image_path, seo_title, seo_description, display_order')
+    .select('id, name, slug, short_description, description, full_description, image_path, seo_title, seo_description, display_order, benefits, faq')
     .eq('slug', slug)
     .eq('is_active', true)
     .maybeSingle()
